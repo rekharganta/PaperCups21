@@ -47,10 +47,18 @@ function agentSummaries() {
       style: pick(/\*\*Working style:\*\* (.+)/),
       mission: pick(/## Mission\n([^\n]+)/) || fm.description.replace(/^[^-]+ - /, ""),
       dept: pick(/Department: ([^.\n]+)\./) || "Coordination",
+      duties: (body.match(/## Responsibilities\n([\s\S]*?)(?:\n## |$)/)?.[1] ?? "")
+        .split("\n").filter((l) => /^\s*-\s+/.test(l)).map((l) => l.replace(/^\s*-\s+/, "").trim()),
     };
   });
 }
-const agents = agentSummaries();
+// Coordination agents have no "## Responsibilities" section; describe them here.
+const COORD_DUTIES = {
+  orchestrator: ["Frame the question and pick the right 2 to 6 experts", "Run the experts in parallel, then a cross-review round", "Resolve conflicts and write one combined answer"],
+  "meta-agent": ["Create new expert agents and skills", "Improve, merge or retire existing ones", "Audit the team for gaps and keep the wiring valid"],
+};
+const COORD_TITLES = { orchestrator: "Team Lead (Orchestrator)", "meta-agent": "Team Builder (Meta-Agent)" };
+const agents = agentSummaries().map((a) => ({ ...a, title: COORD_TITLES[a.id] ?? a.title, duties: a.duties.length ? a.duties : COORD_DUTIES[a.id] ?? [] }));
 const deptOrder = ["Coordination", "Strategy & Market", "Finance", "Regulatory & Legal", "Operations & Engineering", "Risk & People", "Go-to-Market", "Knowledge"];
 let teamMd = `# Meet the Expert Team\n\nThe venture is planned with a team of ${agents.length} AI agents (Claude Code subagents). Each has a role, a chosen model ("brain"), a first name and a working style. See [Agent brains](agent-brains.html) and the [Expert roster](expert-roster.html) for details.\n`;
 const teamHtmlParts = [];
@@ -58,11 +66,12 @@ for (const d of deptOrder) {
   const group = agents.filter((a) => a.dept === d).sort((a, b) => (a.id === "orchestrator" ? -1 : b.id === "orchestrator" ? 1 : 0));
   if (!group.length) continue;
   teamHtmlParts.push(`<h2>${esc(d)}</h2><div class="cards">` + group.map((a) => `
-    <article class="card c-${esc(a.color)}">
+    <article class="card c-${esc(a.color)}" id="${esc(a.id)}">
       <header><span class="avatar">${esc(a.first.replace(/^Dr\.\s*/, "")[0] || "?")}</span>
         <div><h3>${esc(a.first)}</h3><p class="role">${esc(a.title)}</p></div>
         <span class="model m-${esc(a.model)}">${esc(a.model)}</span></header>
       <p>${esc(a.mission)}</p>
+      ${a.duties.length ? `<p class="muted"><strong>Responsibilities:</strong></p><ul class="duties">${a.duties.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
       <p class="muted"><strong>Voice:</strong> ${esc(a.voice)}</p>
       <p class="muted"><strong>Style:</strong> ${esc(a.style)}</p>
       <code>${esc(a.id)}</code>
@@ -115,9 +124,20 @@ const navGroups = [
 ];
 const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
 const shortTitle = (p) => p.slug === "index" ? "Home" : p.title.replace(/^\d+\.\s*/, "").replace(/: Paper Cup Venture Agent Team$/, "").replace(/^Knowledge folder: /, "");
+// Sidebar team directory: department → agent (name + role), expandable to responsibilities.
+const sortedByDept = (d) => agents.filter((a) => a.dept === d).sort((a, b) => (a.id === "orchestrator" ? -1 : b.id === "orchestrator" ? 1 : 0));
+const teamNav = `<p class="nav-h">Meet the team</p><div class="team-nav">` + deptOrder.map((d) => {
+  const group = sortedByDept(d);
+  if (!group.length) return "";
+  return `<p class="nav-dept">${esc(d)}</p>` + group.map((a) => `
+<details class="agent-nav c-${esc(a.color)}"><summary><span class="an-name">${esc(a.first)}</span><span class="an-role">${esc(a.title)}</span></summary>
+<ul class="an-duties">${a.duties.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+<p class="an-links"><a href="team.html#${esc(a.id)}">Profile</a>${a.id === "meta-agent" ? "" : ` · <a href="ask.html?expert=${a.id === "orchestrator" ? "team" : esc(a.id)}">Ask ${esc(a.first)}</a>`}</p></details>`).join("");
+}).join("") + `</div>`;
+
 function nav(current) {
-  return navGroups.map(([label, slugs]) => `<p class="nav-h">${esc(label)}</p><ul>` +
-    slugs.filter((s) => bySlug[s]).map((s) => `<li><a href="${s}.html"${s === current ? ' aria-current="page"' : ""}>${esc(shortTitle(bySlug[s]))}</a></li>`).join("") + "</ul>").join("");
+  return navGroups.map(([label, slugs], i) => `<p class="nav-h">${esc(label)}</p><ul>` +
+    slugs.filter((s) => bySlug[s]).map((s) => `<li><a href="${s}.html"${s === current ? ' aria-current="page"' : ""}>${esc(shortTitle(bySlug[s]))}</a></li>`).join("") + "</ul>" + (i === 0 ? teamNav : "")).join("");
 }
 const css = fs.readFileSync(path.join(HERE, "style.css"), "utf8");
 
