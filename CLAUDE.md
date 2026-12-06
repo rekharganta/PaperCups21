@@ -17,6 +17,7 @@ Example prompts are in **`docs/how-to-talk-to-your-experts.md`**. The full roste
 | Ask one specific expert | `@agent-pricing-strategist what should a 10k-cup custom order cost?`, or say "use the permits-and-licensing-specialist to…" |
 | Quick profit scenario | `/unit-economics-model --custom-share 0.6`, or run `python3 .claude/skills/unit-economics-model/scripts/profit_model.py --help` |
 | Add or improve an agent or skill, or audit the team | `/evolve-team <request>` (runs the meta-agent), or "use the meta-agent to…" |
+| Ask Walt (or any expert) from a Node.js script via the Claude Agent SDK | `cd sdk && npm install && node ask.mjs "<question>"`. See `sdk/README.md` |
 | Check the team is wired correctly | `python3 .claude/skills/agent-and-skill-authoring/scripts/validate_team.py` |
 
 Claude also delegates on its own: each agent's `description` says "Use proactively for questions about …", so domain questions go to the matching expert.

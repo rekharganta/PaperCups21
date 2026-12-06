@@ -1,0 +1,19 @@
+{
+  "name": "papercups-agent-runner",
+  "version": "1.0.0",
+  "description": "Ask one PaperCups21 expert agent a question via the Claude Agent SDK",
+  "scripts": {
+    "ask": "node ask.mjs",
+    "check": "node ask.mjs --dry-run"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=18.14.0"
+  }
+}
