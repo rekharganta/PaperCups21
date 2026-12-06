@@ -1,0 +1,19 @@
+# Netlify builds the research website from docs/ (see site/README.md).
+[build]
+  base    = "site"
+  command = "npm ci && npm run build"
+  publish = "dist"
+  # Skip the deploy when neither the site nor the content it's built from changed.
+  ignore  = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../docs ../.claude/agents ../netlify.toml"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Change to "true" to let search engines index the site (default: hidden).
+  ALLOW_INDEXING = "false"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

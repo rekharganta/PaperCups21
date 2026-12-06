@@ -1,0 +1,18 @@
+{
+  "name": "papercups-research-site",
+  "private": true,
+  "description": "Static website built from the PaperCups21 research pack (docs/) for Netlify",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.14.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && npx --yes serve dist"
+  },
+  "dependencies": {
+    "marked": "^15.0.12",
+    "yaml": "^2.9.1"
+  }
+}
