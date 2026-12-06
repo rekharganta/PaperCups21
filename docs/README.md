@@ -18,6 +18,7 @@ The pack is written as **shared context for a team of expert AI agents**. Each f
 | 8 | [08-marketing.md](08-marketing.md) | Positioning, pricing, channels, launch plan, KPIs | brand-and-marketing-strategist |
 | 9 | [09-risks.md](09-risks.md) | Risk register with likelihood, impact and mitigations | risk-manager |
 | 10 | [10-sources-and-assumptions.md](10-sources-and-assumptions.md) | All sources, which numbers are verified and which are assumed, open research questions | research-librarian (all agents use it) |
+| — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts: ask one expert or the whole team | You |
 | — | [expert-roster.md](expert-roster.md) | The 29-agent expert team (in `.claude/agents/`), its skills and doc ownership | Orchestrator / Meta agent |
 
 ## The business in one paragraph

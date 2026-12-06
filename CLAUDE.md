@@ -6,7 +6,7 @@ This project plans a **plastic-free (PE-free) paper cup manufacturing unit in We
 2. **A team of 29 Claude Code agents** in `.claude/agents/`: 27 domain experts, an **orchestrator** and a **meta-agent**.
 3. **34 skills** in `.claude/skills/` that give the agents shared context, methods, templates and a profit-model script.
 
-The full roster (who does what, which docs each owns, which skills each uses) is in **`docs/expert-roster.md`**.
+Example prompts are in **`docs/how-to-talk-to-your-experts.md`**. The full roster (who does what, which docs each owns, which skills each uses) is in **`docs/expert-roster.md`**.
 
 ## How to use the team
 
