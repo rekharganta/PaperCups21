@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Builds a static website from the research pack in ../docs into ./dist for Netlify.
 // Published: docs/*.md + a generated "Meet the team" page from .claude/agents (summary only).
-// NOT published: knowledge/ folders, full agent prompts, skills, sdk/.
+// Also: an "Ask the experts" page (ask.html) backed by Netlify Functions in netlify/functions/.
+// NOT published as pages: knowledge/ folders, full agent prompts, skills, sdk/. The functions
+// get those server-side via the generated netlify/lib/agents-data.mjs (never copied to dist/).
 import { marked } from "marked";
+import { buildAgentsData } from "./build-agents-data.mjs";
 import { parse as parseYaml } from "yaml";
 import fs from "node:fs";
 import path from "node:path";
@@ -67,6 +70,22 @@ for (const d of deptOrder) {
 }
 pages.push({ file: null, slug: "team", title: "Meet the Expert Team", md: teamMd, extraHtml: teamHtmlParts.join("\n") });
 
+const publicTeam = buildAgentsData(ROOT, path.join(HERE, "netlify", "lib", "agents-data.mjs"));
+const askHtml = `<h1>Ask the Experts</h1>
+<p>Ask one expert, or the whole team: Ada (the team lead) picks 2 to 5 experts, they answer in parallel, and she combines their replies. Answers come from Claude using each expert's instructions, skills, knowledge folder and the research pack. A lighter version of <code>/ask-team</code> in Claude Code: one round plus synthesis, no file access or web search.</p>
+<form id="ask-form" class="ask-form" autocomplete="off">
+  <label>Team password <input id="ask-password" type="password" required autocomplete="current-password"></label>
+  <label>Who should answer? <select id="ask-who"></select></label>
+  <label>Your question <textarea id="ask-question" rows="4" maxlength="4000" required placeholder="e.g. What would a 10,000-cup custom order for a hotel cost us, and what should we charge?"></textarea></label>
+  <div class="ask-row"><button id="ask-submit" type="submit">Ask</button><span id="ask-status" class="muted" aria-live="polite"></span></div>
+</form>
+<div id="ask-output" aria-live="polite"></div>
+<p class="muted small">Planning material, not legal, tax or engineering advice. A single expert usually costs a few cents; a whole-team question roughly $0.20 to $0.60.</p>
+<script type="application/json" id="team-data">${JSON.stringify(publicTeam).replace(/</g, "\\u003c")}</script>
+<script src="marked.umd.js"></script>
+<script src="ask.js"></script>`;
+pages.push({ file: null, slug: "ask", title: "Ask the Experts", md: "", extraHtml: askHtml });
+
 // ---------- link rewriting ----------
 const known = new Set(docFiles);
 function rewriteHref(href) {
@@ -90,7 +109,7 @@ marked.setOptions({ renderer, gfm: true });
 
 // ---------- layout ----------
 const navGroups = [
-  ["Overview", ["index", "team"]],
+  ["Overview", ["index", "ask", "team"]],
   ["Research", pages.filter((p) => /^\d\d-/.test(p.slug)).map((p) => p.slug)],
   ["The agent team", ["expert-roster", "agent-brains", "how-to-talk-to-your-experts"]],
 ];
@@ -127,8 +146,10 @@ ${ALLOW_INDEXING ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<ti
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "style.css"), css);
+fs.copyFileSync(path.join(HERE, "ask.js"), path.join(OUT, "ask.js"));
+fs.copyFileSync(path.join(HERE, "node_modules", "marked", "lib", "marked.umd.js"), path.join(OUT, "marked.umd.js"));
 for (const p of pages) {
-  const html = marked.parse(p.md) + (p.extraHtml || "");
+  const html = (p.md ? marked.parse(p.md) : "") + (p.extraHtml || "");
   fs.writeFileSync(path.join(OUT, p.slug + ".html"), layout(p, html));
 }
 fs.writeFileSync(path.join(OUT, "404.html"), layout({ slug: "", title: "Page not found" }, `<h1>Page not found</h1><p><a href="index.html">Back to the home page</a></p>`));

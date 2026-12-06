@@ -149,3 +149,11 @@ python3 .claude/skills/unit-economics-model/scripts/profit_model.py --help
 /evolve-team Audit the team for overlapping agents and vague descriptions.
 ```
 The meta-agent builds or edits the agent and skill files and updates the roster, the orchestrator's routing and `CLAUDE.md`. It then runs the validator.
+
+## From a web browser: the Ask the Experts page
+Once the site is deployed on Netlify with `ANTHROPIC_API_KEY` and `TEAM_PASSWORD` set (see `site/README.md`), open **Ask the Experts** in the site menu:
+1. Enter the team password.
+2. Pick one expert (for example *Walt: Site & Facilities Manager*) or **Whole team**, where Ada picks 2 to 5 experts and combines their answers.
+3. Type the question and press **Ask**. The answers stream in as they're written.
+
+The web version answers from each expert's instructions, skills, knowledge folder and the research pack, but it can't read new files, run the profit-model script or search the web. For the full version with tools and the cross-review round, use `/ask-team` in Claude Code.

@@ -19,6 +19,7 @@ Example prompts are in **`docs/how-to-talk-to-your-experts.md`**. The full roste
 | Add or improve an agent or skill, or audit the team | `/evolve-team <request>` (runs the meta-agent), or "use the meta-agent to…" |
 | Ask Walt (or any expert) from a Node.js script via the Claude Agent SDK | `cd sdk && npm install && node ask.mjs "<question>"`. See `sdk/README.md` |
 | Publish the research as a website | Netlify builds `site/` from `docs/` using `netlify.toml`. See `site/README.md` |
+| Let people ask the team from a browser | The site's **Ask the Experts** page (`site/ask.js` + `site/netlify/functions/`). Set `ANTHROPIC_API_KEY` and `TEAM_PASSWORD` (optional `DAILY_BUDGET_USD`) in Netlify. See `site/README.md` |
 | Check the team is wired correctly | `python3 .claude/skills/agent-and-skill-authoring/scripts/validate_team.py` |
 
 Claude also delegates on its own: each agent's `description` says "Use proactively for questions about …", so domain questions go to the matching expert.
