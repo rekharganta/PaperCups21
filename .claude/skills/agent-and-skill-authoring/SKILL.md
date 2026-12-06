@@ -14,7 +14,7 @@ Full field reference: [reference.md](reference.md). Source docs: https://code.cl
 name: kebab-case-name            # unique; no ":"; must not start with "-"
 description: <Title> for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about <trigger keywords>.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill   # least privilege; omit Agent for experts
-model: inherit
+model: opus|sonnet|haiku          # see docs/agent-brains.md
 color: blue|green|red|orange|yellow|pink|cyan|purple
 skills:
   - papercup-venture-context
@@ -22,7 +22,7 @@ skills:
   - research-and-citation
   - <domain-skill>
 ---
-You are the **<Title>** ... Mission · Responsibilities · Documents you own · How you work · Typical handoffs · Boundaries
+You are the **<Title>** ... Persona (first name, voice, working style) · Knowledge folder (read first, every time) · Mission · Responsibilities · Documents you own · How you work · Typical handoffs · Boundaries
 ```
 Colors by department: Strategy & Market = blue, Finance = green, Regulatory & Legal = red, Operations & Engineering = orange, Risk & People = yellow, Go-to-Market = pink, Knowledge = cyan, coordination = purple.
 
@@ -46,4 +46,7 @@ Concise, imperative instructions. Tables for numbers. Link supporting files.
 6. Frontmatter must start on line 1 with `---` and be valid YAML. Unknown fields are silently ignored, so spell field names exactly (`disallowedTools`, `permissionMode`, `allowed-tools`, `disable-model-invocation`).
 7. After any change, **wire** the roster (`docs/expert-roster.md`), the orchestrator's `Agent(...)` list and the routing table in `team-orchestration`, plus `CLAUDE.md` if usage changes.
 8. Team size must stay between 10 and 50 agents.
-9. Validate: `python3 ${CLAUDE_SKILL_DIR}/scripts/validate_team.py` (or `.claude/skills/agent-and-skill-authoring/scripts/validate_team.py`).
+9. **Brain:** set `model:` explicitly: `opus` for deep strategy, legal and finance judgment; `sonnet` for most specialist work; `haiku` for fast, simple lookups. Record the choice and the reason in `docs/agent-brains.md`.
+10. **Persona:** every agent has a unique first name, a voice and a working style in a `## Persona` section, also listed in `docs/agent-brains.md`.
+11. **Knowledge folder:** every agent has `knowledge/<agent-name>/README.md` (what belongs there, what doesn't) and a `## Knowledge folder (read first, every time)` section telling it to read the whole folder before answering. Copy the pattern from any existing agent.
+12. Validate: `python3 ${CLAUDE_SKILL_DIR}/scripts/validate_team.py` (or `.claude/skills/agent-and-skill-authoring/scripts/validate_team.py`).

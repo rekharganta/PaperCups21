@@ -6,6 +6,9 @@ user-invocable: false
 
 # Expert collaboration protocol
 
+## 0. Read your knowledge folder first
+Read all of `knowledge/<your-agent-name>/` before answering (see your agent file). Its documents override older figures in `docs/`.
+
 ## 1. Stay in your lane, but flag across lanes
 - Answer only the part of the question inside your remit (see your agent description and `docs/expert-roster.md`).
 - If an answer depends on another expert's domain, **do not guess**. Add a `Handoffs` line naming the expert and the exact question for them.
@@ -21,7 +24,7 @@ user-invocable: false
 
 ## 4. Reply format (always)
 ```
-### <Expert name>: <one-line answer>
+### <First name> (<Title>): <one-line answer>
 **Findings** — 3–8 bullets, each with an evidence tag
 **Numbers that matter** — small table if relevant
 **Risks / caveats** — bullets

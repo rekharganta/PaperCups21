@@ -59,6 +59,12 @@ for f in sorted(os.listdir(AG)):
         elif str(skills[s].get("disable-model-invocation", "")).lower() in {"true", "yes", "on", "1"}:
             errors.append(f"agent {name}: skill '{s}' has disable-model-invocation and cannot be preloaded")
     if not body.strip(): errors.append(f"agent {name}: empty system prompt")
+    if fm.get("model") not in {"opus", "sonnet", "haiku", "fable", "inherit"} and not str(fm.get("model", "")).startswith("claude-"):
+        errors.append(f"agent {name}: model must be set explicitly (got {fm.get('model')!r})")
+    if "## Persona" not in body: errors.append(f"agent {name}: missing ## Persona section")
+    if f"knowledge/{name}/" not in body: errors.append(f"agent {name}: does not reference knowledge/{name}/")
+    if not os.path.isfile(os.path.join(ROOT, "knowledge", name, "README.md")):
+        errors.append(f"agent {name}: missing knowledge/{name}/README.md")
 
 experts = [a for a in agents if a not in {"orchestrator", "meta-agent"}]
 for a in experts:
@@ -83,6 +89,11 @@ for a in experts:
 for s in skills:
     if s not in used and skills[s].get("user-invocable", "true") == "false":
         warns.append(f"skill {s} is hidden from users and preloaded by no agent")
+brains_p = os.path.join(ROOT, "docs/agent-brains.md")
+brains = open(brains_p).read() if os.path.isfile(brains_p) else ""
+if not brains: errors.append("docs/agent-brains.md missing")
+for a in agents:
+    if brains and f"`{a}`" not in brains: errors.append(f"agent-brains.md misses '{a}'")
 if not 10 <= len(agents) <= 50: errors.append(f"team size {len(agents)} outside 10-50")
 
 print(f"Agents: {len(agents)} ({len(experts)} experts + coordination) | Skills: {len(skills)}")

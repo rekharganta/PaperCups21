@@ -36,6 +36,11 @@ Claude also delegates on its own: each agent's `description` says "Use proactive
 | Go-to-Market | `brand-and-marketing-strategist`, `pricing-strategist`, `b2b-sales-lead`, `prepress-and-print-specialist`, `digital-and-ecommerce-specialist` |
 | Knowledge | `research-librarian`, `business-plan-writer` |
 
+## Brains, personalities and knowledge folders
+- **Brains:** each agent's `model:` is set on purpose: **opus** for deep strategy, legal and finance judgment (10 agents), **sonnet** for most specialist work (17), **haiku** for fast lookups (2). See `docs/agent-brains.md`.
+- **Personalities:** every agent has a first name, a voice and a working style (e.g. Ada the orchestrator, Elena the financial modeler, Margaret the claims counsel). The full cast is in `docs/agent-brains.md`.
+- **Knowledge folders:** `knowledge/<agent-name>/` holds that expert's private evidence: quotes, letters, test reports, decisions. Each agent reads its whole folder **before every answer**, and newer material there overrides `docs/`. Each folder's README lists what belongs there. Never put secrets or personal data in them.
+
 ## How the agents collaborate
 - **Shared baseline:** every agent preloads `papercup-venture-context` (headline numbers, gates, document map). Experts also preload `expert-collaboration-protocol` (reply format, evidence tags, handoffs) and `research-and-citation`.
 - **Orchestration** (`team-orchestration` skill): frame → route to 2–6 experts → parallel round 1 → cross-review round 2 (conflicts and handoffs) → one synthesized answer listing the experts consulted.
