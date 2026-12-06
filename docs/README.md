@@ -8,16 +8,17 @@ The pack is written as **shared context for a team of expert AI agents**. Each f
 
 | # | File | Topic | Suggested owner agent |
 |---|------|-------|-----------------------|
-| 1 | [01-market.md](01-market.md) | Market size, trends, regulatory demand drivers, local demand | Market Analyst |
-| 2 | [02-target-customers.md](02-target-customers.md) | Customer segments, volumes, buying criteria, first 100 accounts | Sales / Customer Strategist |
-| 3 | [03-competitors.md](03-competitors.md) | National majors, plastic-free specialists, importers, distributors, positioning | Competitive Intelligence |
-| 4 | [04-startup-costs.md](04-startup-costs.md) | Capex, equipment, buildout, working capital, funding sources | Finance / Capex Planner |
-| 5 | [05-operating-costs-and-profit-model.md](05-operating-costs-and-profit-model.md) | Unit economics, fixed costs, break-even, path to $50k profit, sensitivity | Finance / FP&A |
-| 6 | [06-permits-and-licenses.md](06-permits-and-licenses.md) | Entity, tax, local BTR/COU, zoning, fire, environmental, FDA food-contact, green-claim law | Regulatory & Compliance |
-| 7 | [07-staffing.md](07-staffing.md) | Org chart, roles, wages, hiring and training sources | Operations / HR |
-| 8 | [08-marketing.md](08-marketing.md) | Positioning, pricing, channels, launch plan, KPIs | Marketing |
-| 9 | [09-risks.md](09-risks.md) | Risk register with likelihood, impact and mitigations | Risk Manager |
-| 10 | [10-sources-and-assumptions.md](10-sources-and-assumptions.md) | All sources, which numbers are verified and which are assumed, open research questions | All agents |
+| 1 | [01-market.md](01-market.md) | Market size, trends, regulatory demand drivers, local demand | market-analyst |
+| 2 | [02-target-customers.md](02-target-customers.md) | Customer segments, volumes, buying criteria, first 100 accounts | customer-strategist |
+| 3 | [03-competitors.md](03-competitors.md) | National majors, plastic-free specialists, importers, distributors, positioning | competitive-intelligence-analyst |
+| 4 | [04-startup-costs.md](04-startup-costs.md) | Capex, equipment, buildout, working capital, funding sources | capex-and-funding-advisor |
+| 5 | [05-operating-costs-and-profit-model.md](05-operating-costs-and-profit-model.md) | Unit economics, fixed costs, break-even, path to $50k profit, sensitivity | financial-modeler |
+| 6 | [06-permits-and-licenses.md](06-permits-and-licenses.md) | Entity, tax, local BTR/COU, zoning, fire, environmental, FDA food-contact, green-claim law | permits-and-licensing-specialist |
+| 7 | [07-staffing.md](07-staffing.md) | Org chart, roles, wages, hiring and training sources | hr-and-workforce-manager |
+| 8 | [08-marketing.md](08-marketing.md) | Positioning, pricing, channels, launch plan, KPIs | brand-and-marketing-strategist |
+| 9 | [09-risks.md](09-risks.md) | Risk register with likelihood, impact and mitigations | risk-manager |
+| 10 | [10-sources-and-assumptions.md](10-sources-and-assumptions.md) | All sources, which numbers are verified and which are assumed, open research questions | research-librarian (all agents use it) |
+| — | [expert-roster.md](expert-roster.md) | The 29-agent expert team (in `.claude/agents/`), its skills and doc ownership | Orchestrator / Meta agent |
 
 ## The business in one paragraph
 
@@ -46,3 +47,6 @@ A small **converter**: it buys **PE-free barrier cupstock** (paperboard with an 
 1. Treat numbers marked **(assumption)** as starting hypotheses to verify with quotes. Numbers with a source link are from public data as of late 2026. See file 10.
 2. Keep every edit consistent with the profit model in file 05. If you change a price, cost or volume, update file 05 and the headline table above.
 3. Each topic file ends with **Open questions**. Those are the next tasks for its owner agent.
+
+## The agent team
+The expert team is built as Claude Code subagents and skills in this project. See [expert-roster.md](expert-roster.md) and `../CLAUDE.md`. Quick start: `/ask-team <question>`.

@@ -1,0 +1,52 @@
+# PaperCups21: Plastic-Free Paper Cup Venture and Its Expert Agent Team
+
+This project plans a **plastic-free (PE-free) paper cup manufacturing unit in West Palm Beach, Florida**, targeting about **$50,000/yr net profit**. It contains:
+
+1. **A research pack** in `docs/`: market, customers, competitors, startup and operating costs (profit model), permits, staffing, marketing, risks, and sources. Start at `docs/README.md`.
+2. **A team of 29 Claude Code agents** in `.claude/agents/`: 27 domain experts, an **orchestrator** and a **meta-agent**.
+3. **34 skills** in `.claude/skills/` that give the agents shared context, methods, templates and a profit-model script.
+
+The full roster (who does what, which docs each owns, which skills each uses) is in **`docs/expert-roster.md`**.
+
+## How to use the team
+
+| You want to… | Do this |
+|---|---|
+| Ask anything that spans several areas | `/ask-team <question>`. The current session orchestrates: picks experts, runs them in parallel, cross-reviews and returns one combined answer. |
+| Run a whole session led by the orchestrator | `claude --agent orchestrator`, then just ask questions |
+| Ask one specific expert | `@agent-pricing-strategist what should a 10k-cup custom order cost?`, or say "use the permits-and-licensing-specialist to…" |
+| Quick profit scenario | `/unit-economics-model --custom-share 0.6`, or run `python3 .claude/skills/unit-economics-model/scripts/profit_model.py --help` |
+| Add or improve an agent or skill, or audit the team | `/evolve-team <request>` (runs the meta-agent), or "use the meta-agent to…" |
+| Check the team is wired correctly | `python3 .claude/skills/agent-and-skill-authoring/scripts/validate_team.py` |
+
+Claude also delegates on its own: each agent's `description` says "Use proactively for questions about …", so domain questions go to the matching expert.
+
+**Why both `/ask-team` and the orchestrator agent?** Subagents launched in the background may not get the Agent tool, so an orchestrator *subagent* can't always launch experts. `/ask-team` and `claude --agent orchestrator` run the orchestration in the main thread, which always can. If the orchestrator subagent lacks the Agent tool, it falls back to applying the experts' lenses itself and says so.
+
+## The team at a glance
+
+| Department | Agents |
+|---|---|
+| Coordination | `orchestrator`, `meta-agent` |
+| Strategy & Market | `market-analyst`, `customer-strategist`, `competitive-intelligence-analyst` |
+| Finance | `financial-modeler`, `capex-and-funding-advisor`, `tax-and-accounting-advisor` |
+| Regulatory & Legal | `permits-and-licensing-specialist`, `food-contact-compliance-specialist`, `sustainability-claims-counsel`, `ehs-safety-manager` |
+| Operations & Engineering | `packaging-materials-engineer`, `cup-machinery-engineer`, `production-planner`, `quality-manager`, `procurement-and-supply-chain-manager`, `trade-and-customs-specialist`, `site-and-facilities-manager` |
+| Risk & People | `risk-manager`, `insurance-and-continuity-advisor`, `hr-and-workforce-manager` |
+| Go-to-Market | `brand-and-marketing-strategist`, `pricing-strategist`, `b2b-sales-lead`, `prepress-and-print-specialist`, `digital-and-ecommerce-specialist` |
+| Knowledge | `research-librarian`, `business-plan-writer` |
+
+## How the agents collaborate
+- **Shared baseline:** every agent preloads `papercup-venture-context` (headline numbers, gates, document map). Experts also preload `expert-collaboration-protocol` (reply format, evidence tags, handoffs) and `research-and-citation`.
+- **Orchestration** (`team-orchestration` skill): frame → route to 2–6 experts → parallel round 1 → cross-review round 2 (conflicts and handoffs) → one synthesized answer listing the experts consulted.
+- **Numbers stay consistent:** `docs/05-operating-costs-and-profit-model.md` is canonical. Any change to price, cost, volume, capex or headcount is checked with the profit-model script. `financial-modeler` is pulled in whenever money moves.
+- **Claims are checked:** any environmental claim goes through `sustainability-claims-counsel` (the "plastic-free" wording is a known legal risk).
+- **Docs ownership:** each `docs/` file has one owning expert (see the roster). Edits follow the `docs-maintenance` skill. `research-librarian` fact-checks and keeps `docs/10` and `docs/README.md` in sync.
+- **Least privilege:** only the orchestrator has the Agent tool. Experts research and draft; they don't contact third parties, place orders or publish.
+
+## Conventions for anyone editing this project
+- Everything lives inside this repo: agents in `.claude/agents/`, skills in `.claude/skills/<name>/SKILL.md`. Nothing goes in user-level `~/.claude/`.
+- New or changed agents and skills must be wired into `docs/expert-roster.md`, the orchestrator's `tools: Agent(...)` list, and the routing table in `.claude/skills/team-orchestration/SKILL.md`. Then run the validator. The meta-agent does all of this for you.
+- Keep the team between 10 and 50 agents. Keep each SKILL.md under 500 lines.
+- Label numbers as verified, from the docs, or assumptions. Never invent laws, prices or company facts.
+- The research reflects public information as of December 2026. Confirm legal, tax, insurance and engineering decisions with licensed professionals.
