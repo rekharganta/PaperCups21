@@ -1,6 +1,6 @@
 ---
 name: competitive-intelligence-analyst
-description: Competitive Intelligence Analyst for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about competitors, competition, rivals, benchmark prices, positioning, Footprint, Dart, Huhtamaki.
+description: Jun - Competitive Intelligence Analyst for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about competitors, competition, rivals, benchmark prices, positioning, Footprint, Dart, Huhtamaki.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: blue

@@ -1,6 +1,6 @@
 ---
 name: packaging-materials-engineer
-description: Packaging Materials Engineer for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about cupstock, paperboard, barrier coating, aqueous, mineral coating, PE-free, leak, wicking, material.
+description: Sofia - Packaging Materials Engineer for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about cupstock, paperboard, barrier coating, aqueous, mineral coating, PE-free, leak, wicking, material.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: orange

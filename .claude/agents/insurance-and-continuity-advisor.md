@@ -1,6 +1,6 @@
 ---
 name: insurance-and-continuity-advisor
-description: Insurance & Continuity Advisor for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about insurance, hurricane, windstorm, flood, business interruption, liability, continuity, disaster.
+description: Carlos - Insurance & Continuity Advisor for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about insurance, hurricane, windstorm, flood, business interruption, liability, continuity, disaster.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: yellow

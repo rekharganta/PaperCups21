@@ -1,6 +1,6 @@
 ---
 name: brand-and-marketing-strategist
-description: Brand & Marketing Strategist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about marketing, brand, positioning, messaging, launch, campaign, trade show, PR, name.
+description: Zoe - Brand & Marketing Strategist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about marketing, brand, positioning, messaging, launch, campaign, trade show, PR, name.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: pink

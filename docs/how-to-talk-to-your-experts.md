@@ -81,7 +81,7 @@ Paste any of these after `/ask-team` (or ask them in a `claude --agent orchestra
 **Option A: @-mention the agent.** Type `@` and pick it from the list, or write it out:
 
 ```text
-@agent-pricing-strategist What should we charge for a 10,000-cup, 2-color custom order of 16 oz hot cups?
+@agent-pricing-strategist Victor, what should we charge for a 10,000-cup, 2-color custom order of 16 oz hot cups?
 ```
 
 **Option B: name the agent in plain language:**
@@ -111,22 +111,22 @@ What zoning district do we need in West Palm Beach for light manufacturing?
 ### Who to ask for what (quick guide)
 | Question about… | Ask |
 |---|---|
-| Profit, break-even, "how many cups?" | `financial-modeler` |
-| Prices and quotes | `pricing-strategist` |
-| Startup budget, loans, grants | `capex-and-funding-advisor` |
-| Permits, zoning, licenses | `permits-and-licensing-specialist` |
-| "Plastic-free" or "compostable" wording | `sustainability-claims-counsel` |
-| FDA / PFAS / food safety | `food-contact-compliance-specialist` |
-| Board and coating choice | `packaging-materials-engineer` |
-| Machines and trials | `cup-machinery-engineer` |
-| Tariffs and landed cost | `trade-and-customs-specialist` |
-| Buildings and leases | `site-and-facilities-manager` |
-| Hiring and wages | `hr-and-workforce-manager` |
-| Customers and sales pipeline | `customer-strategist`, `b2b-sales-lead` |
-| Marketing and brand | `brand-and-marketing-strategist` |
-| Risks and go/no-go | `risk-manager` |
-| Business plan or pitch | `business-plan-writer` |
-| "Is this fact correct?" | `research-librarian` |
+| Profit, break-even, "how many cups?" | `financial-modeler` (Elena) |
+| Prices and quotes | `pricing-strategist` (Victor) |
+| Startup budget, loans, grants | `capex-and-funding-advisor` (Raymond) |
+| Permits, zoning, licenses | `permits-and-licensing-specialist` (Luis) |
+| "Plastic-free" or "compostable" wording | `sustainability-claims-counsel` (Margaret) |
+| FDA / PFAS / food safety | `food-contact-compliance-specialist` (Dr. Hana) |
+| Board and coating choice | `packaging-materials-engineer` (Sofia) |
+| Machines and trials | `cup-machinery-engineer` (Kofi) |
+| Tariffs and landed cost | `trade-and-customs-specialist` (Amara) |
+| Buildings and leases | `site-and-facilities-manager` (Walt) |
+| Hiring and wages | `hr-and-workforce-manager` (Tasha) |
+| Customers and sales pipeline | `customer-strategist` (Marcus), `b2b-sales-lead` (Jasmine) |
+| Marketing and brand | `brand-and-marketing-strategist` (Zoe) |
+| Risks and go/no-go | `risk-manager` (Nadia) |
+| Business plan or pitch | `business-plan-writer` (Clara) |
+| "Is this fact correct?" | `research-librarian` (Owen) |
 
 The full list of 27 experts is in [expert-roster.md](expert-roster.md).
 

@@ -1,6 +1,6 @@
 ---
 name: quality-manager
-description: Quality Manager for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about quality, defects, testing, leak test, inspection, complaints, traceability, CAPA, specs.
+description: Ingrid - Quality Manager for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about quality, defects, testing, leak test, inspection, complaints, traceability, CAPA, specs.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: orange

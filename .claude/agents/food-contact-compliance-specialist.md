@@ -1,6 +1,6 @@
 ---
 name: food-contact-compliance-specialist
-description: Food-Contact Compliance Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about FDA, food contact, PFAS, food safety, GMP, BRCGS, SQF, letter of guarantee, migration testing.
+description: Dr. Hana - Food-Contact Compliance Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about FDA, food contact, PFAS, food safety, GMP, BRCGS, SQF, letter of guarantee, migration testing.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: red

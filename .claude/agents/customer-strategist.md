@@ -1,6 +1,6 @@
 ---
 name: customer-strategist
-description: Customer Strategist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about target customers, ICP, segments, buyers, buying criteria, volume mix, first customers.
+description: Marcus - Customer Strategist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about target customers, ICP, segments, buyers, buying criteria, volume mix, first customers.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: blue

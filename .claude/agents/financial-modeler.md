@@ -1,6 +1,6 @@
 ---
 name: financial-modeler
-description: Financial Modeler (FP&A) for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about profit, break-even, margin, P&L, cash flow, projections, sensitivity, how many cups, $50k.
+description: Elena - Financial Modeler (FP&A) for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about profit, break-even, margin, P&L, cash flow, projections, sensitivity, how many cups, $50k.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: green

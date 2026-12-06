@@ -1,6 +1,6 @@
 ---
 name: market-analyst
-description: Market Analyst for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about market size, demand, growth, trends, tourism, addressable market, share.
+description: Priya - Market Analyst for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about market size, demand, growth, trends, tourism, addressable market, share.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: blue

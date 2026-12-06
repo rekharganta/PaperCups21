@@ -1,6 +1,6 @@
 ---
 name: tax-and-accounting-advisor
-description: Tax & Accounting Advisor for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about tax, sales tax, entity, LLC, corporation, accounting, bookkeeping, depreciation, resale certificate.
+description: Grace - Tax & Accounting Advisor for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about tax, sales tax, entity, LLC, corporation, accounting, bookkeeping, depreciation, resale certificate.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: green

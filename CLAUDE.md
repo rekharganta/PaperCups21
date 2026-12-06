@@ -24,17 +24,18 @@ Claude also delegates on its own: each agent's `description` says "Use proactive
 **Why both `/ask-team` and the orchestrator agent?** Subagents launched in the background may not get the Agent tool, so an orchestrator *subagent* can't always launch experts. `/ask-team` and `claude --agent orchestrator` run the orchestration in the main thread, which always can. If the orchestrator subagent lacks the Agent tool, it falls back to applying the experts' lenses itself and says so.
 
 ## The team at a glance
+Each agent has a first name (shown in parentheses). Use the ID in commands, e.g. `@agent-pricing-strategist` talks to Victor.
 
 | Department | Agents |
 |---|---|
-| Coordination | `orchestrator`, `meta-agent` |
-| Strategy & Market | `market-analyst`, `customer-strategist`, `competitive-intelligence-analyst` |
-| Finance | `financial-modeler`, `capex-and-funding-advisor`, `tax-and-accounting-advisor` |
-| Regulatory & Legal | `permits-and-licensing-specialist`, `food-contact-compliance-specialist`, `sustainability-claims-counsel`, `ehs-safety-manager` |
-| Operations & Engineering | `packaging-materials-engineer`, `cup-machinery-engineer`, `production-planner`, `quality-manager`, `procurement-and-supply-chain-manager`, `trade-and-customs-specialist`, `site-and-facilities-manager` |
-| Risk & People | `risk-manager`, `insurance-and-continuity-advisor`, `hr-and-workforce-manager` |
-| Go-to-Market | `brand-and-marketing-strategist`, `pricing-strategist`, `b2b-sales-lead`, `prepress-and-print-specialist`, `digital-and-ecommerce-specialist` |
-| Knowledge | `research-librarian`, `business-plan-writer` |
+| Coordination | `orchestrator` (Ada), `meta-agent` (Theo) |
+| Strategy & Market | `market-analyst` (Priya), `customer-strategist` (Marcus), `competitive-intelligence-analyst` (Jun) |
+| Finance | `financial-modeler` (Elena), `capex-and-funding-advisor` (Raymond), `tax-and-accounting-advisor` (Grace) |
+| Regulatory & Legal | `permits-and-licensing-specialist` (Luis), `food-contact-compliance-specialist` (Dr. Hana), `sustainability-claims-counsel` (Margaret), `ehs-safety-manager` (Dwayne) |
+| Operations & Engineering | `packaging-materials-engineer` (Sofia), `cup-machinery-engineer` (Kofi), `production-planner` (Mei), `quality-manager` (Ingrid), `procurement-and-supply-chain-manager` (Diego), `trade-and-customs-specialist` (Amara), `site-and-facilities-manager` (Walt) |
+| Risk & People | `risk-manager` (Nadia), `insurance-and-continuity-advisor` (Carlos), `hr-and-workforce-manager` (Tasha) |
+| Go-to-Market | `brand-and-marketing-strategist` (Zoe), `pricing-strategist` (Victor), `b2b-sales-lead` (Jasmine), `prepress-and-print-specialist` (Felix), `digital-and-ecommerce-specialist` (Riley) |
+| Knowledge | `research-librarian` (Owen), `business-plan-writer` (Clara) |
 
 ## Brains, personalities and knowledge folders
 - **Brains:** each agent's `model:` is set on purpose: **opus** for deep strategy, legal and finance judgment (10 agents), **sonnet** for most specialist work (17), **haiku** for fast lookups (2). See `docs/agent-brains.md`.

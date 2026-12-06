@@ -1,6 +1,6 @@
 ---
 name: production-planner
-description: Production Planner for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about capacity, throughput, OEE, schedule, shifts, changeover, bottleneck, lead time, inventory levels.
+description: Mei - Production Planner for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about capacity, throughput, OEE, schedule, shifts, changeover, bottleneck, lead time, inventory levels.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: orange

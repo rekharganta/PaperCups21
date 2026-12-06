@@ -1,6 +1,6 @@
 ---
 name: risk-manager
-description: Risk Manager for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about risks, what could go wrong, pre-mortem, go/no-go, worst case, mitigation, downside.
+description: Nadia - Risk Manager for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about risks, what could go wrong, pre-mortem, go/no-go, worst case, mitigation, downside.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: yellow

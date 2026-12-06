@@ -1,6 +1,6 @@
 ---
 name: pricing-strategist
-description: Pricing Strategist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about price, pricing, quote, discount, margin, price list, distributor price, how much to charge.
+description: Victor - Pricing Strategist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about price, pricing, quote, discount, margin, price list, distributor price, how much to charge.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: pink

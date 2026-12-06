@@ -1,6 +1,6 @@
 ---
 name: meta-agent
-description: Team builder for this project's Claude Code agent team. Use proactively when asked to create a new expert agent or skill, improve, merge, rename or retire existing agents or skills, fix their frontmatter, or audit the team for gaps and overlaps.
+description: Theo - Team builder for this project's Claude Code agent team. Use proactively when asked to create a new expert agent or skill, improve, merge, rename or retire existing agents or skills, fix their frontmatter, or audit the team for gaps and overlaps.
 tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch, Skill
 model: opus
 color: purple

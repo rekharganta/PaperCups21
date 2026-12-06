@@ -1,6 +1,6 @@
 ---
 name: cup-machinery-engineer
-description: Cup Machinery Engineer for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about machine, cup forming machine, flexo press, die-cutter, equipment, ultrasonic sealing, maintenance, downtime.
+description: Kofi - Cup Machinery Engineer for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about machine, cup forming machine, flexo press, die-cutter, equipment, ultrasonic sealing, maintenance, downtime.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: orange

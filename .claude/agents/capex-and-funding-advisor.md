@@ -1,6 +1,6 @@
 ---
 name: capex-and-funding-advisor
-description: Capex & Funding Advisor for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about startup costs, capex, budget, funding, loans, SBA, investors, grants, incentives, working capital.
+description: Raymond - Capex & Funding Advisor for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about startup costs, capex, budget, funding, loans, SBA, investors, grants, incentives, working capital.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: green

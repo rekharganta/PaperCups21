@@ -1,6 +1,6 @@
 ---
 name: trade-and-customs-specialist
-description: Trade & Customs Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about tariff, import duty, customs, HTS, Section 301, landed cost, shipping from China.
+description: Amara - Trade & Customs Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about tariff, import duty, customs, HTS, Section 301, landed cost, shipping from China.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: orange

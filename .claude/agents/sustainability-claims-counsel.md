@@ -1,6 +1,6 @@
 ---
 name: sustainability-claims-counsel
-description: Sustainability Claims Counsel for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about plastic-free claim, greenwashing, compostable, recyclable, FTC Green Guides, BPI, TÜV, labeling law.
+description: Margaret - Sustainability Claims Counsel for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about plastic-free claim, greenwashing, compostable, recyclable, FTC Green Guides, BPI, TÜV, labeling law.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: opus
 color: red

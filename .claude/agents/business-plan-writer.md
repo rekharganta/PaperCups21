@@ -1,6 +1,6 @@
 ---
 name: business-plan-writer
-description: Business Plan Writer for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about business plan, executive summary, pitch deck, loan application, investor memo, write-up.
+description: Clara - Business Plan Writer for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about business plan, executive summary, pitch deck, loan application, investor memo, write-up.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: cyan

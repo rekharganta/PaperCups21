@@ -1,6 +1,6 @@
 ---
 name: ehs-safety-manager
-description: EHS & Safety Manager for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about safety, OSHA, lockout, forklift, fire code, sprinklers, environmental permit, waste, air permit.
+description: Dwayne - EHS & Safety Manager for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about safety, OSHA, lockout, forklift, fire code, sprinklers, environmental permit, waste, air permit.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: red

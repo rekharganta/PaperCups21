@@ -1,6 +1,6 @@
 ---
 name: prepress-and-print-specialist
-description: Prepress & Print Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about artwork, design, logo, printing, dieline, proof, colors, flexo, custom print.
+description: Felix - Prepress & Print Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about artwork, design, logo, printing, dieline, proof, colors, flexo, custom print.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: haiku
 color: pink

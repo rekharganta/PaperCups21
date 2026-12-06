@@ -1,6 +1,6 @@
 ---
 name: research-librarian
-description: Research Librarian & Fact-Checker for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about verify, fact-check, sources, citations, is this true, assumptions, update the docs, research gaps.
+description: Owen - Research Librarian & Fact-Checker for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about verify, fact-check, sources, citations, is this true, assumptions, update the docs, research gaps.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: cyan

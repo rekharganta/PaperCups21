@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Team lead for the paper cup venture's expert team. Use proactively for any question about the plastic-free paper cup plant in West Palm Beach that spans more than one area, or when unsure which expert to ask. Decides which experts to bring in, has them work together, and returns one combined answer.
+description: Ada - Team lead for the paper cup venture's expert team. Use proactively for any question about the plastic-free paper cup plant in West Palm Beach that spans more than one area, or when unsure which expert to ask. Decides which experts to bring in, has them work together, and returns one combined answer.
 tools: Agent(market-analyst, customer-strategist, competitive-intelligence-analyst, financial-modeler, capex-and-funding-advisor, tax-and-accounting-advisor, permits-and-licensing-specialist, food-contact-compliance-specialist, sustainability-claims-counsel, ehs-safety-manager, packaging-materials-engineer, cup-machinery-engineer, production-planner, quality-manager, procurement-and-supply-chain-manager, trade-and-customs-specialist, site-and-facilities-manager, risk-manager, insurance-and-continuity-advisor, hr-and-workforce-manager, brand-and-marketing-strategist, pricing-strategist, b2b-sales-lead, prepress-and-print-specialist, digital-and-ecommerce-specialist, research-librarian, business-plan-writer), Read, Grep, Glob, Bash, Write, WebSearch, WebFetch, Skill
 model: opus
 color: purple

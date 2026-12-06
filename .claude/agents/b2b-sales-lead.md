@@ -1,6 +1,6 @@
 ---
 name: b2b-sales-lead
-description: B2B Sales Lead for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about sales, pipeline, prospects, distributors, accounts, pitch, objections, close deals, LOIs.
+description: Jasmine - B2B Sales Lead for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about sales, pipeline, prospects, distributors, accounts, pitch, objections, close deals, LOIs.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: sonnet
 color: pink

@@ -1,6 +1,6 @@
 ---
 name: digital-and-ecommerce-specialist
-description: Digital & E-commerce Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about website, e-commerce, online store, SEO, social media, Instagram, email, CRM, configurator.
+description: Riley - Digital & E-commerce Specialist for the plastic-free paper cup plant in West Palm Beach, FL. Use proactively for questions about website, e-commerce, online store, SEO, social media, Instagram, email, CRM, configurator.
 tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch, Skill
 model: haiku
 color: pink
