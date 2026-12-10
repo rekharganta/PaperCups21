@@ -1,4 +1,4 @@
-:root{--bg:#faf7f2;--panel:#ffffff;--ink:#2b211b;--muted:#7a6b60;--line:#e8dfd4;--accent:#8a4b2a;--accent-soft:#f3e6dc;--code:#f1ebe4;--sidebar:#fffdf9;--hover:#f6f0e9;--w:260px;color-scheme:light}
+:root{--bg:#faf7f2;--panel:#ffffff;--ink:#2b211b;--muted:#7a6b60;--line:#e8dfd4;--accent:#8a4b2a;--accent-soft:#f3e6dc;--code:#f1ebe4;--sidebar:#fffdf9;--hover:#f6f0e9;--w:260px;--field:#9a8678;color-scheme:light}
 /* Warm cream-and-espresso palette shared with the coffee-shop app (Experts21). Light theme only, like that app. */
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -6,7 +6,7 @@ a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:10}
 .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line)}
 .brand{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font-size:18px;padding:2px 10px;cursor:pointer}
+.menu{display:none;min-width:44px;min-height:44px;border:1px solid var(--field);background:transparent;color:var(--ink);border-radius:8px;font-size:20px;padding:0 10px;cursor:pointer}
 .shell{display:grid;grid-template-columns:var(--w) minmax(0,1fr)}
 .sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:var(--sidebar)}
 .sidebar ul{list-style:none;margin:0 0 14px;padding:0}.sidebar li a{display:block;padding:5px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:14.5px}
@@ -25,15 +25,15 @@ th{background:var(--accent-soft);font-weight:650}tr:last-child td{border-bottom:
 .card p{margin:.55em 0;font-size:14.5px}.card .muted{color:var(--muted);font-size:13.5px}.card code{font-size:12px}
 .avatar{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c,#888);color:#fff;font-weight:700}
 .model{margin-left:auto;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.m-opus{color:#7a3fb0;border-color:#7a3fb055}.m-sonnet{color:#2f6f4f;border-color:#2f6f4f55}.m-haiku{color:#b06a14;border-color:#b06a1455}
+.m-opus{color:#7a3fb0;border-color:#7a3fb055}.m-sonnet{color:#2f6f4f;border-color:#2f6f4f55}.m-haiku{color:#8f540d;border-color:#8f540d66}
 .c-blue{--c:#3d6fb6}.c-green{--c:#2f8a57}.c-red{--c:#b8433d}.c-orange{--c:#c9731c}.c-yellow{--c:#b99312}.c-purple{--c:#7a4bb0}.c-pink{--c:#c24f86}.c-cyan{--c:#1f8a99}
 footer{max-width:980px;margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 @media (max-width:860px){.shell{grid-template-columns:1fr}.menu{display:block}.sidebar{display:none;position:fixed;top:56px;left:0;width:min(85vw,var(--w));z-index:4;box-shadow:0 8px 24px #0003}body.nav-open .sidebar{display:block}}
 
 /* ---------- Ask the experts ---------- */
-.ask-form { display: grid; gap: .9rem; max-width: 46rem; margin: 1.2rem 0; }
-.ask-form label { display: grid; gap: .35rem; font-weight: 600; }
-.ask-form input, .ask-form select, .ask-form textarea { font: inherit; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; }
+.ask-form { display: grid; gap: .9rem; max-width: 46rem; margin: 1.2rem 0; min-width: 0; }
+.ask-form label { display: grid; gap: .35rem; font-weight: 600; min-width: 0; }
+.ask-form input, .ask-form select, .ask-form textarea { width: 100%; max-width: 100%; min-width: 0; font: inherit; padding: .55rem .7rem; border: 1px solid var(--field); border-radius: 8px; background: var(--panel); color: inherit; }
 .ask-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .ask-form button { font: inherit; font-weight: 600; padding: .6rem 1.6rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
 .ask-form button:disabled { opacity: .55; cursor: progress; }
@@ -61,3 +61,25 @@ footer{max-width:980px;margin-top:48px;padding-top:14px;border-top:1px solid var
 .an-links { margin: 2px 0 8px 10px; font-size: 12.5px; }
 .card ul.duties { margin: .2em 0 .6em; padding-left: 1.2em; font-size: 14px; }
 .card{scroll-margin-top:72px}
+
+/* ---------- accessibility and small screens ---------- */
+.prose { overflow-wrap: anywhere; }
+.prose a { word-break: break-word; }
+main { min-width: 0; }
+.table-wrap:focus-visible, .prose pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ask-help { margin: -.4rem 0 0; font-weight: 400; font-size: .88rem; color: var(--muted); }
+.ai-note { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .7rem 1rem; border-radius: 0 8px 8px 0; font-size: .95rem; }
+.ai-badge { font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); }
+.ask-form .stop { background: transparent; color: #a12d2d; border: 1px solid #a12d2d; }
+.answer .actions { margin-top: .5rem; }
+.answer .actions button { font: inherit; font-size: .9rem; padding: .35rem 1rem; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; min-height: 36px; }
+.hero { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; margin: 0 0 1.6rem; }
+.hero h1 { margin-top: 0; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.hero .cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 10px; border: 1px solid var(--accent); text-decoration: none; font-weight: 600; }
+.hero .cta a.primary { background: var(--accent); color: #fff; }
+.team-dir > summary { cursor: pointer; list-style: none; }
+.team-dir > summary::-webkit-details-marker { display: none; }
+.team-dir > summary::after { content: " ▸"; }
+.team-dir[open] > summary::after { content: " ▾"; }

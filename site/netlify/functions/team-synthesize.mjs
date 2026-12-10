@@ -31,6 +31,7 @@ export default async (req) => {
     }],
     maxTokens: 4000,
     effort: effortDefault(),
+    signal: req.signal,
   });
 };
 

@@ -26,6 +26,7 @@ export default async (req) => {
     messages: [{ role: "user", content }],
     maxTokens: brief ? 3000 : 4000,
     effort: brief ? "low" : effortDefault(),
+    signal: req.signal,
   });
 };
 

@@ -30,7 +30,8 @@ export const LIMITS = {
 const env = (k, d) => (process.env[k] ?? "").trim() || d;
 
 // ---------- test hooks ----------
-let clientFactory = () => new Anthropic(); // reads ANTHROPIC_API_KEY
+// Reads ANTHROPIC_API_KEY. A hard time limit and one retry, so a stuck call fails instead of hanging.
+let clientFactory = () => new Anthropic({ timeout: 120_000, maxRetries: 1 });
 let storeFactory = async () => {
   const { getStore } = await import("@netlify/blobs");
   return getStore("ask-usage");
@@ -75,7 +76,7 @@ export async function checkBudget() {
   try {
     const spent = await spentToday();
     if (spent >= dailyBudget()) {
-      return json(429, { error: `Today's spending cap ($${dailyBudget().toFixed(2)}) is used up. Try again after midnight UTC.` });
+      return json(429, { error: `The shared daily limit of $${dailyBudget().toFixed(2)} has been reached, so asking is paused for everyone. It resets at midnight UTC (7 pm US Eastern in winter, 8 pm in summer).` });
     }
     return null;
   } catch (e) {
@@ -138,13 +139,13 @@ function baseParams(model) {
 }
 
 /** One non-streaming call (used for the team plan). Records spend. */
-export async function createMessage({ model, system, messages, maxTokens, effort, format }) {
+export async function createMessage({ model, system, messages, maxTokens, effort, format, signal }) {
   const client = clientFactory();
   const msg = await client.beta.messages.create({
     model, max_tokens: maxTokens, system, messages,
     output_config: { effort, ...(format ? { format } : {}) },
     ...baseParams(model),
-  });
+  }, { signal });
   const usd = costOf(model, msg.usage);
   await recordSpend(usd);
   return { msg, usd };
@@ -154,19 +155,29 @@ export async function createMessage({ model, system, messages, maxTokens, effort
  * Stream a Claude answer to the browser as newline-delimited JSON:
  *   {"type":"text","text":"..."}  ...  {"type":"done","usd":0.01,"model":"..."}  or {"type":"error","error":"..."}
  */
-export function streamAnswer({ model, system, messages, maxTokens, effort }) {
+export function streamAnswer({ model, system, messages, maxTokens, effort, signal }) {
   const enc = new TextEncoder();
+  let stream = null;   // the Claude stream, so a cancelled browser request stops the paid call
+  let closed = false;
+  let usage = {}; // running token counts, so a stopped answer still counts toward the daily limit
+  const stop = () => { closed = true; try { stream?.abort(); } catch { /* already finished */ } };
+  signal?.addEventListener?.("abort", stop);
   const body = new ReadableStream({
+    cancel: stop,
     async start(controller) {
-      const send = (o) => controller.enqueue(enc.encode(JSON.stringify(o) + "\n"));
+      const send = (o) => { if (!closed) controller.enqueue(enc.encode(JSON.stringify(o) + "\n")); };
+      // Keep-alive while Claude is thinking, so the browser can tell a slow answer from a dead connection.
+      const ping = setInterval(() => send({ type: "ping" }), 10_000);
       try {
         const client = clientFactory();
-        const stream = client.beta.messages.stream({
+        stream = client.beta.messages.stream({
           model, max_tokens: maxTokens, system, messages,
           output_config: { effort },
           ...baseParams(model),
         });
         for await (const event of stream) {
+          if (event.type === "message_start") usage = { ...event.message.usage };
+          else if (event.type === "message_delta" && event.usage) usage = { ...usage, ...event.usage };
           if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
             send({ type: "text", text: event.delta.text });
           }
@@ -178,6 +189,7 @@ export function streamAnswer({ model, system, messages, maxTokens, effort }) {
         if (final.stop_reason === "max_tokens") send({ type: "text", text: "\n\n_(Answer cut off at the length limit.)_" });
         send({ type: "done", usd, model: final.model });
       } catch (e) {
+        if (closed) { await recordSpend(costOf(model, usage)); return; } // stopped by the browser: count what was used
         console.error("Claude call failed", e);
         const status = e?.status;
         const msg = status === 429 ? "Claude is rate-limited right now. Try again in a minute."
@@ -186,7 +198,9 @@ export function streamAnswer({ model, system, messages, maxTokens, effort }) {
           : "The request to Claude failed.";
         send({ type: "error", error: msg });
       } finally {
-        controller.close();
+        clearInterval(ping);
+        signal?.removeEventListener?.("abort", stop);
+        if (!closed) { closed = true; controller.close(); }
       }
     },
   });

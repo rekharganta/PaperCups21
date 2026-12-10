@@ -26,6 +26,7 @@ const slugOf = (file) => (file === "README.md" ? "index" : file.replace(/\.md$/,
 const titleOf = (md, fallback) => (md.match(/^#\s+(.+)$/m)?.[1] ?? fallback).replace(/[*`]/g, "").trim();
 
 // ---------- collect pages ----------
+const bySlugEarly = (slug) => pages.find((p) => p.slug === slug);
 const docFiles = fs.readdirSync(DOCS).filter((f) => f.endsWith(".md")).sort();
 const pages = docFiles.map((f) => {
   const md = fs.readFileSync(path.join(DOCS, f), "utf8");
@@ -60,7 +61,7 @@ const COORD_DUTIES = {
 const COORD_TITLES = { orchestrator: "Team Lead (Orchestrator)", "meta-agent": "Team Builder (Meta-Agent)" };
 const agents = agentSummaries().map((a) => ({ ...a, title: COORD_TITLES[a.id] ?? a.title, duties: a.duties.length ? a.duties : COORD_DUTIES[a.id] ?? [] }));
 const deptOrder = ["Coordination", "Strategy & Market", "Finance", "Regulatory & Legal", "Operations & Engineering", "Risk & People", "Go-to-Market", "Knowledge"];
-let teamMd = `# Meet the Expert Team\n\nThe venture is planned with a team of ${agents.length} AI agents (Claude Code subagents). Each has a role, a chosen model ("brain"), a first name and a working style. See [Agent brains](agent-brains.html) and the [Expert roster](expert-roster.html) for details.\n`;
+let teamMd = `# Meet the AI Expert Team\n\nThe venture is planned with a team of ${agents.length} AI agents (Claude Code subagents). Each has a role, a chosen model ("brain"), a first name and a working style.\n\n> **These are AI assistants, not people.** Their names and titles (such as "Dr. Hana" or "Sustainability Claims Counsel") describe the role each one plays. They are not real professionals and hold no licences or credentials. Confirm legal, tax, insurance and engineering decisions with a licensed professional.\n See [Agent brains](agent-brains.html) and the [Expert roster](expert-roster.html) for details.\n`;
 const teamHtmlParts = [];
 for (const d of deptOrder) {
   const group = agents.filter((a) => a.dept === d).sort((a, b) => (a.id === "orchestrator" ? -1 : b.id === "orchestrator" ? 1 : 0));
@@ -77,23 +78,34 @@ for (const d of deptOrder) {
       <code>${esc(a.id)}</code>
     </article>`).join("") + `</div>`);
 }
-pages.push({ file: null, slug: "team", title: "Meet the Expert Team", md: teamMd, extraHtml: teamHtmlParts.join("\n") });
+pages.push({ file: null, slug: "team", title: "Meet the AI Expert Team", md: teamMd, extraHtml: teamHtmlParts.join("\n") });
 
 const publicTeam = buildAgentsData(ROOT, path.join(HERE, "netlify", "lib", "agents-data.mjs"));
-const askHtml = `<h1>Ask the Experts</h1>
-<p>Ask one expert, or the whole team: Ada (the team lead) picks 2 to 5 experts, they answer in parallel, and she combines their replies. Answers come from Claude using each expert's instructions, skills, knowledge folder and the research pack. A lighter version of <code>/ask-team</code> in Claude Code: one round plus synthesis, no file access or web search.</p>
+const askHtml = `<h1>Ask the AI Experts</h1>
+<p>Ask one expert, or the whole team: Ada, the team lead, picks 2 to 5 experts, they answer at the same time, and she combines their replies. Each expert answers from its role, its knowledge folder and this site's research. It can't browse the web or see new documents.</p>
+<p class="ai-note"><strong>All answers are written by AI (Claude).</strong> The experts are AI assistants with role names, not real people. Titles like "Dr." or "Counsel" describe a role, not a real qualification. Use the answers for planning, and confirm legal, tax, insurance and engineering decisions with a licensed professional.</p>
 <form id="ask-form" class="ask-form" autocomplete="off">
-  <label>Team password <input id="ask-password" type="password" required autocomplete="current-password"></label>
+  <label>Team password <input id="ask-password" type="password" required autocomplete="current-password" aria-describedby="pw-help"></label>
+  <p id="pw-help" class="ask-help">The planning team shares one password, set by the site owner. If you don't have it, ask the owner of this site. This page has no sign-up.</p>
   <label>Who should answer? <select id="ask-who"></select></label>
   <label>Your question <textarea id="ask-question" rows="4" maxlength="4000" required placeholder="e.g. What would a 10,000-cup custom order for a hotel cost us, and what should we charge?"></textarea></label>
-  <div class="ask-row"><button id="ask-submit" type="submit">Ask</button><span id="ask-status" class="muted" aria-live="polite"></span></div>
+  <div class="ask-row"><button id="ask-submit" type="submit">Ask</button><button id="ask-stop" type="button" class="stop" hidden>Stop</button><span id="ask-status" class="muted" aria-live="polite"></span></div>
 </form>
 <div id="ask-output" aria-live="polite"></div>
-<p class="muted small">Planning material, not legal, tax or engineering advice. A single expert usually costs a few cents; a whole-team question roughly $0.20 to $0.60.</p>
+<p class="muted small">Each question is paid for from the site owner's AI account. One expert usually costs a few cents; the whole team about $0.20 to $0.60. Everyone using this page shares one daily limit; when it is reached, asking pauses for everyone until it resets at midnight UTC (7 pm US Eastern in winter, 8 pm in summer). Press <strong>Stop</strong> to cancel answers you no longer need.</p>
 <script type="application/json" id="team-data">${JSON.stringify(publicTeam).replace(/</g, "\\u003c")}</script>
 <script src="marked.umd.js"></script>
 <script src="ask.js"></script>`;
-pages.push({ file: null, slug: "ask", title: "Ask the Experts", md: "", extraHtml: askHtml });
+pages.push({ file: null, slug: "ask", title: "Ask the AI Experts", md: "", extraHtml: askHtml });
+
+// Home page: a plain-language "start here" box above the research index.
+bySlugEarly("index").preHtml = `<section class="hero" aria-labelledby="hero-h">
+<h1 id="hero-h">Plastic-free paper cups, made in West Palm Beach</h1>
+<p>This site holds the research for a small factory that would make paper cups without a plastic lining, aiming for about <strong>$50,000 a year in profit</strong>. It covers the market, customers, competitors, costs, permits, staffing, marketing and risks.</p>
+<p><strong>Where to start:</strong> read the profit model to see what it takes to break even, then read the risks. Have a question? Ask the AI experts.</p>
+<div class="cta"><a class="primary" href="05-operating-costs-and-profit-model.html">See the profit model</a><a href="09-risks.html">Read the biggest risks</a><a href="ask.html">Ask the AI experts</a></div>
+</section>
+<h2 id="research-index">About this research</h2>`;
 
 // ---------- link rewriting ----------
 const known = new Set(docFiles);
@@ -113,12 +125,14 @@ function rewriteHref(href) {
 const renderer = new marked.Renderer();
 const baseLink = renderer.link.bind(renderer);
 renderer.link = (tok) => { tok.href = rewriteHref(tok.href); const html = baseLink(tok); return /^https?:/.test(tok.href) ? html.replace("<a ", '<a target="_blank" rel="noopener" ') : html; };
-renderer.table = ((orig) => (tok) => `<div class="table-wrap">${orig(tok)}</div>`)(renderer.table.bind(renderer));
+let tableNo = 0; // reset per page, so each scrollable table gets a unique label
+renderer.table = ((orig) => (tok) => `<div class="table-wrap" tabindex="0" role="region" aria-label="Table ${++tableNo} (scrolls sideways)">${orig(tok)}</div>`)(renderer.table.bind(renderer));
+renderer.code = ((orig) => (tok) => orig(tok).replace("<pre>", '<pre tabindex="0">'))(renderer.code.bind(renderer));
 marked.setOptions({ renderer, gfm: true });
 
 // ---------- layout ----------
 const navGroups = [
-  ["Overview", ["index", "ask", "team"]],
+  ["Start here", ["index", "ask", "team"]],
   ["Research", pages.filter((p) => /^\d\d-/.test(p.slug)).map((p) => p.slug)],
   ["The agent team", ["expert-roster", "agent-brains", "how-to-talk-to-your-experts"]],
 ];
@@ -126,7 +140,7 @@ const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
 const shortTitle = (p) => p.slug === "index" ? "Home" : p.title.replace(/^\d+\.\s*/, "").replace(/: Paper Cup Venture Agent Team$/, "").replace(/^Knowledge folder: /, "");
 // Sidebar team directory: department → agent (name + role), expandable to responsibilities.
 const sortedByDept = (d) => agents.filter((a) => a.dept === d).sort((a, b) => (a.id === "orchestrator" ? -1 : b.id === "orchestrator" ? 1 : 0));
-const teamNav = `<p class="nav-h">Meet the team</p><div class="team-nav">` + deptOrder.map((d) => {
+const teamNavBody = `<div class="team-nav">` + deptOrder.map((d) => {
   const group = sortedByDept(d);
   if (!group.length) return "";
   return `<p class="nav-dept">${esc(d)}</p>` + group.map((a) => `
@@ -134,10 +148,11 @@ const teamNav = `<p class="nav-h">Meet the team</p><div class="team-nav">` + dep
 <ul class="an-duties">${a.duties.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 <p class="an-links"><a href="team.html#${esc(a.id)}">Profile</a>${a.id === "meta-agent" ? "" : ` · <a href="ask.html?expert=${a.id === "orchestrator" ? "team" : esc(a.id)}">Ask ${esc(a.first)}</a>`}</p></details>`).join("");
 }).join("") + `</div>`;
+const teamNav = (current) => `<details class="team-dir"${current === "team" ? " open" : ""}><summary class="nav-h">AI expert directory (${agents.length})</summary>${teamNavBody}</details>`;
 
 function nav(current) {
   return navGroups.map(([label, slugs], i) => `<p class="nav-h">${esc(label)}</p><ul>` +
-    slugs.filter((s) => bySlug[s]).map((s) => `<li><a href="${s}.html"${s === current ? ' aria-current="page"' : ""}>${esc(shortTitle(bySlug[s]))}</a></li>`).join("") + "</ul>" + (i === 0 ? teamNav : "")).join("");
+    slugs.filter((s) => bySlug[s]).map((s) => `<li><a href="${s}.html"${s === current ? ' aria-current="page"' : ""}>${esc(shortTitle(bySlug[s]))}</a></li>`).join("") + "</ul>").join("") + teamNav(current);
 }
 const css = fs.readFileSync(path.join(HERE, "style.css"), "utf8");
 
@@ -152,12 +167,21 @@ ${ALLOW_INDEXING ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<ti
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="index.html">☕ ${esc(SITE_TITLE)}</a></header>
+<header class="topbar"><button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button><a class="brand" href="index.html">☕ ${esc(SITE_TITLE)}</a></header>
 <div class="shell">
-<nav class="sidebar" aria-label="Pages">${nav(p.slug)}</nav>
+<nav class="sidebar" id="site-nav" aria-label="Pages">${nav(p.slug)}</nav>
 <main id="main"><article class="prose">${body}</article>
 <footer>Research pack prepared December 2026 · Planning material, not legal, tax or engineering advice · <a href="${REPO_URL}" target="_blank" rel="noopener">Source repository</a></footer></main>
 </div>
+<script>
+(function () {
+  var btn = document.querySelector(".menu"), nav = document.getElementById("site-nav");
+  function set(open) { document.body.classList.toggle("nav-open", open); btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); }
+  btn.addEventListener("click", function () { set(!document.body.classList.contains("nav-open")); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("nav-open")) { set(false); btn.focus(); } });
+  set(false);
+})();
+</script>
 </body>
 </html>`;
 }
@@ -169,7 +193,10 @@ fs.writeFileSync(path.join(OUT, "style.css"), css);
 fs.copyFileSync(path.join(HERE, "ask.js"), path.join(OUT, "ask.js"));
 fs.copyFileSync(path.join(HERE, "node_modules", "marked", "lib", "marked.umd.js"), path.join(OUT, "marked.umd.js"));
 for (const p of pages) {
-  const html = (p.md ? marked.parse(p.md) : "") + (p.extraHtml || "");
+  tableNo = 0;
+  let mdHtml = p.md ? marked.parse(p.md) : "";
+  if (p.preHtml) mdHtml = mdHtml.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\n?/, ""); // the hero carries the page heading
+  const html = (p.preHtml || "") + mdHtml + (p.extraHtml || "");
   fs.writeFileSync(path.join(OUT, p.slug + ".html"), layout(p, html));
 }
 fs.writeFileSync(path.join(OUT, "404.html"), layout({ slug: "", title: "Page not found" }, `<h1>Page not found</h1><p><a href="index.html">Back to the home page</a></p>`));

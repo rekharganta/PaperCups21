@@ -51,6 +51,7 @@ export default async (req) => {
       maxTokens: 4000,
       effort: "low",
       format: SCHEMA,
+      signal: req.signal,
     });
     if (msg.stop_reason === "refusal") return json(422, { error: "The team lead declined this question." });
     const text = msg.content.find((b) => b.type === "text")?.text ?? "{}";
@@ -63,6 +64,7 @@ export default async (req) => {
     if (!experts.length) return json(502, { error: "The team lead could not pick experts. Try rephrasing." });
     return json(200, { framing: cleanText(plan.framing, 600), experts });
   } catch (e) {
+    if (req.signal?.aborted) return json(499, { error: "Stopped." });
     console.error("team plan failed", e);
     return json(502, { error: e?.status === 429 ? "Claude is rate-limited right now. Try again in a minute." : "The team lead could not plan this question." });
   }
